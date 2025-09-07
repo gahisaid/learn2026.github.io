@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Formation - Said GAHI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a0ca3;
+            --secondary-color: #4361ee;
+            --accent-color: #4cc9f0;
+            --success-color: #2ec4b6;
+            --warning-color: #ff9f1c;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --first-year-color: #4361ee;
+            --second-year-color: #7209b7;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+            --smooth-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            background-image: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+        
+        .info-sidebar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            position: relative;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 1.5rem;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .info-item {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--smooth-transition);
+        }
+        
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .info-icon {
+            font-size: 1.2rem;
+            margin-right: 0.8rem;
+            margin-top: 0.2rem;
+            min-width: 24px;
+            color: var(--accent-color);
+        }
+        
+        .content-area {
+            padding: 2rem;
+            background: transparent;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .module-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--smooth-transition);
+            border: none;
+            box-shadow: var(--card-shadow);
+            background: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .module-header {
+            padding: 1.2rem 1.5rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .first-year .module-header {
+            background: linear-gradient(135deg, var(--first-year-color), #5a6fd8);
+        }
+        
+        .second-year .module-header {
+            background: linear-gradient(135deg, var(--second-year-color), #8d2ac1);
+        }
+        
+        .module-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .module-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-title i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .module-code {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-code i {
+            margin-right: 5px;
+        }
+        
+        .module-details {
+            margin-top: auto;
+        }
+        
+        .detail-section {
+            margin-bottom: 1.2rem;
+        }
+        
+        .detail-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .detail-title i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        
+        .objectives-list, .content-list {
+            padding-left: 1.5rem;
+            margin-bottom: 0;
+        }
+        
+        .objectives-list li, .content-list li {
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        
+        .objectives-list li:before {
+            content: '🎯';
+            position: absolute;
+            left: -1.3rem;
+        }
+        
+        .content-list li:before {
+            content: '📚';
+            position: absolute;
+            left: -1.3rem;
+        }
+        
+        .module-footer {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .module-hours {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-hours i {
+            margin-right: 5px;
+        }
+        
+        .module-trainer {
+            font-size: 0.85rem;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-trainer i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+        
+        .year-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stats-box {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: var(--smooth-transition);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .stats-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .filter-buttons {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            transition: var(--smooth-transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-btn i {
+            margin-right: 8px;
+        }
+        
+        .filter-btn.active {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: var(--smooth-transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .expert-badge {
+            background: linear-gradient(45deg, #ff9a00, #ff6a00);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 106, 0, 0.3);
+        }
+        
+        .experience-list {
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .experience-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            transition: var(--smooth-transition);
+            padding: 0.3rem 0;
+        }
+        
+        .experience-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        .experience-list li:before {
+            content: '💼';
+            position: absolute;
+            left: -1.5rem;
+        }
+        
+        .search-box {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        .search-box input {
+            padding-left: 40px;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            transition: var(--smooth-transition);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(76, 201, 240, 0.25);
+        }
+        
+        @media (max-width: 768px) {
+            .info-sidebar {
+                min-height: auto;
+            }
+            
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(58, 12, 163, 0.4);
+            z-index: 100;
+            transition: var(--smooth-transition);
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+        
+        .floating-btn:hover {
+            transform: translateY(-5px) rotate(360deg);
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar with information -->
+            <div class="col-lg-4 col-xl-3 info-sidebar">
+                <div class="text-center">
+                    <img src="gahi.png" alt="Said GAHI" class="profile-img">
+                    <div class="expert-badge">
+                        <i class="fas fa-award me-1"></i> Formateur DIA
+                    </div>
+                    <h3>Said GAHI</h3>
+                    <p class="mb-4">ISTA Ouarzazate</p>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h6>Profil</h6>
+                        <p>Maitrise en informatique (Génie Logiciel)</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h6>Expertise</h6>
+                        <p>Web Technologie (WorldSkills Lyon 2024)</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h6>Expériences Professionnelles</h6>
+                        <ul class="experience-list">
+                            <li>Ex. Directeur Pédagogique ISTA Quarzazate</li>
+                            <li>Ex. Directeur Technique GoAgadir SARL</li>
+                            <li>Ex. Directeur de Formation des NTIC ITEEX.NET</li>
+                            <li>Formateur en Développement Digital</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h6>Email</h6>
+                        <p>said.gahi@ofppt.ma</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h6>Téléphone</h6>
+                        <p>06 63 89 00 50</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <h6>Site Web</h6>
+                        <p>www.gahi-said.com</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <!-- Main content area -->
+            <div class="col-lg-8 col-xl-9 content-area">
+                <h1 class="mb-4"><i class="fas fa-chalkboard-teacher me-3"></i>Plan de Formation</h1>
+                
+                <!-- Stats Section -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="stats-box">
+                            <div class="stats-number">15</div>
+                            <p class="stats-label">Modules 1ère année</p>
+                            <i class="fas fa-calendar-day fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-box">
+                            <div class="stats-number">10</div>
+                            <p class="stats-label">Modules 2ème année</p>
+                            <i class="fas fa-calendar-alt fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-box">
+                            <div class="stats-number">1450</div>
+                            <p class="stats-label">Heures de formation</p>
+                            <i class="fas fa-clock fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="module-search" class="form-control" placeholder="Rechercher un module...">
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="filter-buttons">
+                    <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">
+                        <i class="fas fa-layer-group"></i> Tous les modules
+                    </button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="first-year">
+                        <i class="fas fa-star"></i> 1ère année
+                    </button>
+                    <button type="button" class="btn btn-outline-primary filter-btn" data-filter="second-year">
+                        <i class="fas fa-graduation-cap"></i> 2ème année
+                    </button>
+                </div>
+                
+                <!-- Modules Grid -->
+                <div class="module-grid" id="modules-grid">
+                    <!-- Modules will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="floating-btn">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample data based on the Excel file
+        const modulesData = [
+            {
+                code: "M101",
+                name: "Métier et formation en développement digital",
+                year: 1,
+                mhTotal: 15,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Découvrir les métiers du développement digital et leurs débouchés",
+                    "Comprendre l'écosystème numérique et ses enjeux",
+                    "Appréhender le parcours de formation et ses exigences",
+                    "Identifier les compétences clés à développer"
+                ],
+                content: [
+                    "Panorama des métiers du numérique",
+                    "Écosystème et acteurs du digital",
+                    "Enjeux économiques et sociétaux du numérique",
+                    "Présentation détaillée du parcours de formation",
+                    "Outils et environnements de développement"
+                ],
+                icon: "fas fa-laptop-code"
+            },
+            {
+                code: "EGTS101",
+                name: "Arabe",
+                year: 1,
+                mhTotal: 20,
+                formateur: "ABDELHADI AMAGHA",
+                objectives: [
+                    "Maîtriser la communication professionnelle en arabe",
+                    "Développer des compétences rédactionnelles techniques",
+                    "Apprendre le vocabulaire technique spécifique au digital",
+                    "Améliorer la compréhension de documents techniques"
+                ],
+                content: [
+                    "Communication professionnelle écrite et orale",
+                    "Rédaction de documents techniques",
+                    "Vocabulaire spécialisé en informatique et digital",
+                    "Compréhension de textes techniques",
+                    "Présentations professionnelles"
+                ],
+                icon: "fas fa-language"
+            },
+            {
+                code: "EGTS102",
+                name: "Français",
+                year: 1,
+                mhTotal: 115,
+                formateur: "SOUFIANE AIT RAHO",
+                objectives: [
+                    "Maîtriser la communication technique en français",
+                    "Développer des compétences rédactionnelles professionnelles",
+                    "Améliorer la compréhension de documentation technique",
+                    "Apprendre à présenter des projets en français"
+                ],
+                content: [
+                    "Communication technique écrite et orale",
+                    "Rédaction de documentation technique",
+                    "Compréhension de textes spécialisés",
+                    "Présentation de projets techniques",
+                    "Vocabulaire technique français-informatique"
+                ],
+                icon: "fas fa-file-alt"
+            },
+            {
+                code: "EGTS103",
+                name: "Anglais technique",
+                year: 1,
+                mhTotal: 50,
+                formateur: "ELHOUSSAINE BAALI",
+                objectives: [
+                    "Acquérir le vocabulaire technique anglais indispensable",
+                    "Comprendre la documentation technique en anglais",
+                    "Développer des compétences de communication technique",
+                    "Préparer une certification d'anglais technique"
+                ],
+                content: [
+                    "Vocabulaire technique informatique",
+                    "Compréhension de documentation technique",
+                    "Rédaction de rapports techniques en anglais",
+                    "Communication orale technique",
+                    "Préparation à la certification"
+                ],
+                icon: "fas fa-globe"
+            },
+            {
+                code: "M102",
+                name: "Les bases de l'algorithmique",
+                year: 1,
+                mhTotal: 120,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Acquérir les fondamentaux de la pensée algorithmique",
+                    "Maîtriser les structures de contrôle de base",
+                    "Développer sa capacité à résoudre des problèmes",
+                    "Apprendre à concevoir des algorithmes simples"
+                ],
+                content: [
+                    "Variables, constantes et types de données",
+                    "Structures conditionnelles (if, else, switch)",
+                    "Boucles et itérations (for, while, do-while)",
+                    "Fonctions et modularité",
+                    "Notions de complexité algorithmique"
+                ],
+                icon: "fas fa-project-diagram"
+            },
+            {
+                code: "M103",
+                name: "Programmation Orientée Objet",
+                year: 1,
+                mhTotal: 120,
+                formateur: "ABDESSAMAD HENNANI",
+                objectives: [
+                    "Comprendre les concepts fondamentaux de la POO",
+                    "Maîtriser les principes d'encapsulation, d'héritage et de polymorphisme",
+                    "Apprendre à concevoir des applications modulaires",
+                    "Développer des compétences en modélisation objet"
+                ],
+                content: [
+                    "Classes, objets et instances",
+                    "Encapsulation et contrôle d'accès",
+                    "Héritage et composition",
+                    "Polymorphisme et interfaces",
+                    "Design patterns fondamentaux",
+                    "Principes SOLID"
+                ],
+                icon: "fas fa-cubes"
+            },
+            {
+                code: "M104",
+                name: "Sites Web statiques",
+                year: 1,
+                mhTotal: 110,
+                formateur: "ILYASS NASSIRI",
+                objectives: [
+                    "Maîtriser les langages fondamentaux du web (HTML, CSS)",
+                    "Apprendre à créer des interfaces web responsives",
+                    "Développer des sites web accessibles et bien structurés",
+                    "Acquérir les bases de l'intégration web"
+                ],
+                content: [
+                    "HTML5 et structure sémantique",
+                    "CSS3 et mise en forme avancée",
+                    "Responsive design et media queries",
+                    "Accessibilité web (WCAG)",
+                    "Préprocesseurs CSS (SASS, LESS)",
+                    "Outils de développement (DevTools)"
+                ],
+                icon: "fas fa-code"
+            },
+            {
+                code: "M105",
+                name: "Programmation JavaScript",
+                year: 1,
+                mhTotal: 110,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Maîtriser les fondamentaux du langage JavaScript",
+                    "Apprendre à manipuler le DOM",
+                    "Développer des applications web interactives",
+                    "Comprendre les concepts asynchrones en JavaScript"
+                ],
+                content: [
+                    "Syntaxe et structures de base",
+                    "Manipulation du DOM et événements",
+                    "Fonctions et portée des variables",
+                    "AJAX et requêtes HTTP",
+                    "Programmation asynchrone (Promises, async/await)",
+                    "ES6+ et nouvelles fonctionnalités"
+                ],
+                icon: "fab fa-js-square"
+            },
+            {
+                code: "M106",
+                name: "Manipulation des bases de données",
+                year: 1,
+                mhTotal: 100,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Comprendre les concepts fondamentaux des bases de données",
+                    "Maîtriser le langage SQL pour interroger les bases de données",
+                    "Apprendre à concevoir et modéliser une base de données",
+                    "Développer des compétences en administration de bases de données"
+                ],
+                content: [
+                    "Modélisation conceptuelle (Merise, UML)",
+                    "Langage SQL (SELECT, INSERT, UPDATE, DELETE)",
+                    "Fonctions d'agrégation et jointures",
+                    "Normalisation des bases de données",
+                    "Administration basique (utilisateurs, permissions)",
+                    "Sécurité des données"
+                ],
+                icon: "fas fa-database"
+            },
+            {
+                code: "M107",
+                name: "Sites Web dynamiques",
+                year: 1,
+                mhTotal: 120,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Apprendre à développer des applications web dynamiques",
+                    "Maîtriser l'interaction entre frontend et backend",
+                    "Comprendre les architectures web modernes",
+                    "Développer des compétences en intégration de bases de données"
+                ],
+                content: [
+                    "Architecture client-serveur",
+                    "Technologies backend (PHP, Node.js)",
+                    "Intégration avec bases de données",
+                    "Gestion des sessions et cookies",
+                    "Formulaires et validation des données",
+                    "Sécurité des applications web"
+                ],
+                icon: "fas fa-server"
+            },
+            {
+                code: "M108",
+                name: "Sécurité des systèmes d'information",
+                year: 1,
+                mhTotal: 45,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Comprendre les enjeux de la sécurité informatique",
+                    "Apprendre les principes fondamentaux de la cybersécurité",
+                    "Maîtriser les bonnes pratiques de sécurisation des applications",
+                    "Développer une conscience des risques sécurité"
+                ],
+                content: [
+                    "Fondamentaux de la sécurité informatique",
+                    "Types de menaces et vulnérabilités",
+                    "Cryptographie et chiffrement",
+                    "Authentification et autorisation",
+                    "Sécurisation des applications web",
+                    "Bonnes pratiques de développement sécurisé"
+                ],
+                icon: "fas fa-shield-alt"
+            },
+            {
+                code: "EGTS104",
+                name: "Culture entrepreneuriale",
+                year: 1,
+                mhTotal: 30,
+                formateur: "EL MADANE BOUFAKRI",
+                objectives: [
+                    "Développer une culture entrepreneuriale",
+                    "Comprendre les mécanismes de création d'entreprise",
+                    "Apprendre à élaborer un business plan",
+                    "Acquérir des compétences en gestion de projet entrepreneurial"
+                ],
+                content: [
+                    "Écosystème entrepreneurial",
+                    "Identification d'opportunités d'affaires",
+                    "Élaboration de business model",
+                    "Stratégie de marketing digital",
+                    "Financement de projets",
+                    "Management d'équipe"
+                ],
+                icon: "fas fa-lightbulb"
+            },
+            {
+                code: "EGTS105",
+                name: "Compétences comportementales",
+                year: 1,
+                mhTotal: 30,
+                formateur: "LATIFA JAROUAOUI",
+                objectives: [
+                    "Développer des soft skills essentielles en entreprise",
+                    "Améliorer la communication interpersonnelle",
+                    "Apprendre à travailler en équipe efficacement",
+                    "Développer son intelligence émotionnelle"
+                ],
+                content: [
+                    "Communication efficace",
+                    "Travail en équipe et collaboration",
+                    "Gestion du temps et priorisation",
+                    "Résolution de problèmes",
+                    "Adaptabilité et flexibilité",
+                    "Leadership et prise d'initiative"
+                ],
+                icon: "fas fa-users"
+            },
+            {
+                code: "EGTSA106",
+                name: "Culture et techniques avancées du numérique",
+                year: 1,
+                mhTotal: 40,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Acquérir une culture numérique avancée",
+                    "Comprendre les tendances et innovations technologiques",
+                    "Développer une vision stratégique du numérique",
+                    "Appréhender les enjeux éthiques du digital"
+                ],
+                content: [
+                    "Histoire et évolution du numérique",
+                    "Transformations digitales des entreprises",
+                    "Innovations technologiques (IA, Blockchain, IoT)",
+                    "Enjeux éthiques et sociétaux",
+                    "Droit du numérique et propriété intellectuelle",
+                    "Veille technologique"
+                ],
+                icon: "fas fa-microchip"
+            },
+            {
+                code: "EGTS202",
+                name: "Français",
+                year: 2,
+                mhTotal: 115,
+                formateur: "NAZIK ESSAYOUTI",
+                objectives: [
+                    "Perfectionner la communication technique en français",
+                    "Développer des compétences rédactionnelles avancées",
+                    "Maîtriser la présentation de projets complexes",
+                    "Préparer à la communication en milieu professionnel francophone"
+                ],
+                content: [
+                    "Communication technique avancée",
+                    "Rédaction de documents professionnels",
+                    "Présentation de projets techniques complexes",
+                    "Négociation et communication professionnelle",
+                    "Vocabulaire technique spécialisé"
+                ],
+                icon: "fas fa-file-signature"
+            },
+            {
+                code: "EGTS203",
+                name: "Anglais technique",
+                year: 2,
+                mhTotal: 50,
+                formateur: "ELHOUSSAINE BAALI",
+                objectives: [
+                    "Perfectionner la maîtrise de l'anglais technique",
+                    "Développer des compétences avancées en communication technique",
+                    "Préparer à une certification d'anglais technique avancée",
+                    "Maîtriser la présentation de projets techniques en anglais"
+                ],
+                content: [
+                    "Anglais technique avancé",
+                    "Présentation de projets techniques",
+                    "Rédaction de documentation technique avancée",
+                    "Communication en milieu professionnel international",
+                    "Préparation à la certification avancée"
+                ],
+                icon: "fas fa-language"
+            },
+            {
+                code: "EGTS204",
+                name: "Culture entrepreneuriale",
+                year: 2,
+                mhTotal: 45,
+                formateur: "EL MADANE BOUFAKRI",
+                objectives: [
+                    "Approfondir la culture entrepreneuriale",
+                    "Apprendre à monter un projet entrepreneurial concret",
+                    "Développer des compétences en gestion d'entreprise",
+                    "Maîtriser les aspects juridiques et financiers de la création d'entreprise"
+                ],
+                content: [
+                    "Stratégie d'entreprise và business plan",
+                    "Étude de marché và analyse concurrentielle",
+                    "Gestion financière và comptabilité",
+                    "Aspects juridiques de l'entrepreneuriat",
+                    "Marketing digital và e-commerce",
+                    "Pitch de projet entrepreneurial"
+                ],
+                icon: "fas fa-chart-line"
+            },
+            {
+                code: "EGTS205",
+                name: "Compétences comportementales",
+                year: 2,
+                mhTotal: 30,
+                formateur: "EL MADANE BOUFAKRI",
+                objectives: [
+                    "Perfectionner les soft skills en contexte professionnel",
+                    "Développer le leadership et la gestion d'équipe",
+                    "Améliorer la gestion du stress và la résilience",
+                    "Apprendre à manager des projets complexes"
+                ],
+                content: [
+                    "Leadership và management d'équipe",
+                    "Gestion de conflits và négociation",
+                    "Prise de décision en situation complexe",
+                    "Gestion du stress và intelligence émotionnelle",
+                    "Communication en contexte professionnel",
+                    "Présentation và persuasion"
+                ],
+                icon: "fas fa-brain"
+            },
+            {
+                code: "EGTSA206",
+                name: "Culture et techniques avancées du numérique",
+                year: 2,
+                mhTotal: 30,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Approfondir la culture numérique avancée",
+                    "Comprendre les technologies émergentes et disruptives",
+                    "Développer une vision stratégique des transformations digitales",
+                    "Appréhender les enjeux futurs du numérique"
+                ],
+                content: [
+                    "Technologies émergentes (IA, IoT, Blockchain)",
+                    "Transformation digitale des organisations",
+                    "Stratégie numérique và innovation",
+                    "Enjeux éthiques và réglementaires avancés",
+                    "Futur du travail và compétences digitales",
+                    "Veille technologique stratégique"
+                ],
+                icon: "fas fa-robot"
+            },
+            {
+                code: "M201",
+                name: "Préparation d'un projet web",
+                year: 2,
+                mhTotal: 60,
+                formateur: "ABDESSAMAD HENNANI",
+                objectives: [
+                    "Apprendre à concevoir et planifier un projet web",
+                    "Maîtriser les techniques de gestion de projet",
+                    "Développer des compétences en analyse des besoins",
+                    "Savoir élaborer un cahier des charges fonctionnel"
+                ],
+                content: [
+                    "Méthodologies de gestion de projet (Agile, Scrum)",
+                    "Analyse et expression des besoins",
+                    "Rédaction de cahier des charges",
+                    "Estimation des charges và planification",
+                    "Conception d'architecture technique",
+                    "Gestion des risques"
+                ],
+                icon: "fas fa-tasks"
+            },
+            {
+                code: "M202",
+                name: "Approche agile",
+                year: 2,
+                mhTotal: 100,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Comprendre les principes et valeurs des méthodes agiles",
+                    "Maîtriser les pratiques Scrum et Kanban",
+                    "Apprendre à travailler en équipe agile",
+                    "Développer des compétences en gestion de projet agile"
+                ],
+                content: [
+                    "Manifeste agile et ses principes",
+                    "Framework Scrum (rôles, artefacts, cérémonies)",
+                    "Méthode Kanban et flux de travail",
+                    "User stories et backlog management",
+                    "Planification et estimation agile",
+                    "Outils de gestion de projet agile"
+                ],
+                icon: "fas fa-bolt"
+            },
+            {
+                code: "M203",
+                name: "Gestion des données",
+                year: 2,
+                mhTotal: 100,
+                formateur: "ILYASS NASSIRI",
+                objectives: [
+                    "Maîtriser les concepts de modélisation des données",
+                    "Apprendre à concevoir et interroger des bases de données",
+                    "Comprendre les différents systèmes de gestion de bases de données",
+                    "Développer des compétences en optimisation des requêtes"
+                ],
+                content: [
+                    "Modélisation conceptuelle (Merise, UML)",
+                    "Bases de données relationnelles (SQL)",
+                    "Bases de données NoSQL (MongoDB, Redis)",
+                    "Langage SQL avancé",
+                    "Optimisation et indexation",
+                    "Sécurité des données và injections SQL"
+                ],
+                icon: "fas fa-table"
+            },
+            {
+                code: "M204",
+                name: "Développement front-end",
+                year: 2,
+                mhTotal: 100,
+                formateur: "ABDESSAMAD HENNANI",
+                objectives: [
+                    "Maîtriser les frameworks front-end modernes",
+                    "Apprendre à développer des applications monopages (SPA)",
+                    "Développer des interfaces utilisateur interactives et réactives",
+                    "Comprendre les concepts de state management"
+                ],
+                content: [
+                    "Frameworks JavaScript (React, Angular, Vue)",
+                    "Composants và architecture component-based",
+                    "State management (Redux, Vuex)",
+                    "Routing et navigation",
+                    "Tests unitaires et d'intégration",
+                    "Performance et optimisation"
+                ],
+                icon: "fas fa-paint-brush"
+            },
+            {
+                code: "M205",
+                name: "Développement back-end",
+                year: 2,
+                mhTotal: 120,
+                formateur: "ILYASS NASSIRI",
+                objectives: [
+                    "Maîtriser le développement d'applications serveur",
+                    "Apprendre à concevoir et implémenter des API RESTful",
+                    "Développer des compétences en architecture backend",
+                    "Comprendre les concepts d'authentification et d'autorisation"
+                ],
+                content: [
+                    "Environnement Node.js et Express",
+                    "Architecture REST et conception d'API",
+                    "Base de données et ORM (Sequelize, Mongoose)",
+                    "Authentification (JWT, OAuth)",
+                    "Sécurité et bonnes pratiques",
+                    "Déploiement et DevOps"
+                ],
+                icon: "fas fa-server"
+            },
+            {
+                code: "M206",
+                name: "Création d'une application Cloud native",
+                year: 2,
+                mhTotal: 90,
+                formateur: "SAID GAHI",
+                objectives: [
+                    "Comprendre les concepts du Cloud Computing",
+                    "Apprendre à développer des applications cloud natives",
+                    "Maîtriser les services cloud des principaux providers",
+                    "Développer des compétences en déploiement cloud"
+                ],
+                content: [
+                    "Fondamentaux du Cloud Computing",
+                    "Architecture microservices",
+                    "Conteneurisation (Docker)",
+                    "Orchestration (Kubernetes)",
+                    "Services cloud (AWS, Azure, GCP)",
+                    "DevOps et CI/CD"
+                ],
+                icon: "fas fa-cloud"
+            },
+            {
+                code: "M207",
+                name: "Projet de synthèse",
+                year: 2,
+                mhTotal: 60,
+                formateur: "ILYASS NASSIRI",
+                objectives: [
+                    "Intégrer l'ensemble des compétences acquises durant la formation",
+                    "Réaliser un projet complet de développement digital",
+                    "Développer des compétences en gestion de projet",
+                    "Préparer à l'entrée dans la vie professionnelle"
+                ],
+                content: [
+                    "Conception et planification de projet",
+                    "Développement full-stack d'une application",
+                    "Gestion de projet agile",
+                    "Tests et assurance qualité",
+                    "Déploiement et mise en production",
+                    "Présentation et démonstration du projet"
+                ],
+                icon: "fas fa-project-diagram"
+            }
+        ];
+
+        // Function to generate module cards
+        function generateModuleCards(modules) {
+            const modulesGrid = document.getElementById('modules-grid');
+            modulesGrid.innerHTML = '';
+            
+            if (modules.length === 0) {
+                modulesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h4>Aucun module trouvé</h4>
+                        <p>Essayez de modifier vos critères de recherche ou de filtrage</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            modules.forEach(module => {
+                const moduleCard = document.createElement('div');
+                moduleCard.className = `module-card ${module.year === 1 ? 'first-year' : 'second-year'}`;
+                
+                moduleCard.innerHTML = `
+                    <div class="module-header">
+                        <span class="year-badge">${module.year}A</span>
+                        <span class="module-hours"><i class="fas fa-clock"></i> ${module.mhTotal}h</span>
+                    </div>
+                    <div class="module-body">
+                        <h5 class="module-title"><i class="${module.icon}"></i> ${module.name}</h5>
+                        <div class="module-code"><i class="fas fa-hashtag"></i> ${module.code}</div>
+                        
+                        <div class="module-details">
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-bullseye"></i> Objectifs</div>
+                                <ul class="objectives-list">
+                                    ${module.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <div class="detail-title"><i class="fas fa-book"></i> Contenu</div>
+                                <ul class="content-list">
+                                    ${module.content.map(cont => `<li>${cont}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-trainer"><i class="fas fa-user-tie"></i> ${module.formateur}</span>
+                    </div>
+                `;
+                
+                modulesGrid.appendChild(moduleCard);
+            });
+        }
+        
+        // Function to filter modules
+        function filterModules(filter, searchTerm = '') {
+            let filteredModules = modulesData;
+            
+            // Apply year filter
+            if (filter === 'first-year') {
+                filteredModules = filteredModules.filter(module => module.year === 1);
+            } else if (filter === 'second-year') {
+                filteredModules = filteredModules.filter(module => module.year === 2);
+            }
+            
+            // Apply search term
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredModules = filteredModules.filter(module => 
+                    module.name.toLowerCase().includes(term) || 
+                    module.code.toLowerCase().includes(term) ||
+                    module.formateur.toLowerCase().includes(term) ||
+                    module.objectives.some(obj => obj.toLowerCase().includes(term)) ||
+                    module.content.some(cont => cont.toLowerCase().includes(term))
+                );
+            }
+            
+            generateModuleCards(filteredModules);
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate all modules initially
+            generateModuleCards(modulesData);
+            
+            // Add event listeners to filter buttons
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Filter modules
+                    const searchTerm = document.getElementById('module-search').value;
+                    filterModules(this.getAttribute('data-filter'), searchTerm);
+                });
+            });
+            
+            // Add event listener to search box
+            document.getElementById('module-search').addEventListener('input', function() {
+                const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                filterModules(activeFilter, this.value);
+            });
+            
+            // Add scroll to top functionality
+            document.querySelector('.floating-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
