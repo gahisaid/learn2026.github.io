@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Groupes de 4 Personnes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 20px;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        .contact-info {
+            background: rgba(103, 126, 234, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .card-group {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .card-group:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        .group-header {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .member-list {
+            padding: 20px;
+        }
+        .person-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            border-left: 4px solid #667eea;
+        }
+        .spokesperson {
+            background: #e6f7ff;
+            border-left: 4px solid #ff6b6b;
+        }
+        .person-card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .person-icon {
+            background: #667eea;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .spokesperson-icon {
+            background: #ff6b6b;
+        }
+        .tasks-list {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        .task-title {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+        }
+        .task-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #dee2e6;
+            display: flex;
+            align-items: flex-start;
+        }
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        .task-icon {
+            color: #764ba2;
+            margin-right: 10px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .btn-generate {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            margin: 20px 0;
+        }
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(to right, #764ba2, #667eea);
+        }
+        .card-title {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        .welcome-message {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .welcome-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .spokesperson-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header text-center">
+           
+            
+            <div class="contact-info text-start">
+                <h4><i class="fas fa-address-card me-2"></i>Prise de contact</h4>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <strong>Email:</strong> said.gahi@ofppt.ma
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Téléphone:</strong> +212 663 89 00 50
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <strong>Adresse:</strong> ISTA OUARZAZATE
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col text-center">
+                <button id="generateBtn" class="btn btn-generate btn-lg">
+                    <i class="fas fa-random me-2"></i>Générer des Groupes Aléatoires
+                </button>
+            </div>
+        </div>
+
+        <div id="welcomeMessage" class="welcome-message">
+            <div class="welcome-icon">
+                <i class="fas fa-hand-point-up"></i>
+            </div>
+            <h3>Cliquez sur le bouton "Générer des Groupes Aléatoires"</h3>
+            <p class="lead">Pour créer des groupes de 4 personnes avec leurs tâches et désigner un porte-parole par groupe</p>
+        </div>
+
+        <div id="groupsContainer" class="row" style="display: none;">
+            <!-- Les groupes seront générés ici -->
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Liste des Groupes - Tous droits réservés</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Données des personnes
+            const personnes = [
+                { cef: "2006032600362", nom: "SANAF", prenom: "AYA" },
+                { cef: "2005052000427", nom: "OUALI", prenom: "FATIMA" },
+                { cef: "2005031500449", nom: "BAMMOU", prenom: "SAID" },
+                { cef: "2006070300367", nom: "KAJJA", prenom: "MANAL" },
+                { cef: "2003073100373", nom: "EL HYANI", prenom: "SAFA" },
+                { cef: "2007062100081", nom: "AMENKACH", prenom: "NAIMA" },
+                { cef: "2000030800528", nom: "ENNAHKAMI", prenom: "IMANE" },
+                { cef: "2007100800108", nom: "EL MANDAOUI", prenom: "KHADIJA" },
+                { cef: "2007070900178", nom: "MOUNAJIM", prenom: "AMINA" },
+                { cef: "2006092900193", nom: "HIMMI", prenom: "HAFSA" },
+                { cef: "2007062200166", nom: "EL AHRACHE", prenom: "CHARAFEDDINE" },
+                { cef: "2006020200436", nom: "BEN SAID", prenom: "RADIA" },
+                { cef: "2007112100170", nom: "ESMALL", prenom: "AYAT" },
+                { cef: "2008012200161", nom: "OUALI", prenom: "ABDELHAMID" },
+                { cef: "2002101800450", nom: "BELHOU", prenom: "ANAS" },
+                { cef: "2008031300111", nom: "DOURI", prenom: "NIAMA" },
+                { cef: "2004041000455", nom: "AIT MOUSSA", prenom: "MOHAMED" },
+                { cef: "2005121500411", nom: "IRIH", prenom: "LAHCEN" },
+                { cef: "2006090900307", nom: "KIBOUCH", prenom: "SAFA" },
+                { cef: "1996121900220", nom: "AIT HMANE", prenom: "MARYAM" },
+                { cef: "2005042300310", nom: "EL HANAFI", prenom: "ZINBA" },
+                { cef: "2005102700320", nom: "RAMI", prenom: "ZAKARIAE" },
+                { cef: "2007061500101", nom: "EL AMRI", prenom: "KHADIJA" },
+                { cef: "2005031900069", nom: "FARID", prenom: "MOUNA" },
+                { cef: "2007010600131", nom: "AIT LAHCEN", prenom: "MERIEM" }
+            ];
+
+            // Liste des tâches possibles
+            const tachesProjet = [
+                "Définir les objectifs du projet",
+                "Établir un calendrier de réalisation",
+                "Réaliser une étude de marché",
+                "Identifier les parties prenantes",
+                "Évaluer les ressources nécessaires",
+                "Déterminer les indicateurs de succès",
+                "Préparer une présentation du projet",
+                "Analyser les forces et faiblesses",
+                "Étudier la concurrence",
+                "Développer un plan de communication",
+                "Créer un budget prévisionnel",
+                "Établir un plan de risque",
+                "Définir la stratégie de mise en œuvre",
+                "Identifier les canaux de distribution",
+                "Développer une stratégie marketing"
+            ];
+
+            const tachesBilan = [
+                "Identifier vos compétences techniques",
+                "Lister vos compétences relationnelles",
+                "Analyser vos forces personnelles",
+                "Reconnaître vos axes d'amélioration",
+                "Définir vos objectifs de développement",
+                "Évaluer votre capacité d'adaptation",
+                "Identifier vos préférences de travail",
+                "Analyser vos expériences passées",
+                "Déterminer vos valeurs professionnelles",
+                "Établir un plan de développement personnel",
+                "Identifier vos motivations profondes",
+                "Analyser votre style de leadership",
+                "Évaluer votre gestion du stress",
+                "Déterminer vos préférences d'environnement de travail",
+                "Établir un plan de formation continue"
+            ];
+
+            // Fonction pour mélanger un tableau (algorithme de Fisher-Yates)
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            // Fonction pour générer des groupes de 4 personnes
+            function genererGroupes() {
+                const personnesMelangees = shuffleArray([...personnes]);
+                const groupes = [];
+                
+                for (let i = 0; i < personnesMelangees.length; i += 4) {
+                    if (i + 3 < personnesMelangees.length) {
+                        groupes.push([
+                            personnesMelangees[i], 
+                            personnesMelangees[i + 1], 
+                            personnesMelangees[i + 2], 
+                            personnesMelangees[i + 3]
+                        ]);
+                    } else {
+                        // Gestion des derniers membres
+                        const dernierGroupe = [];
+                        for (let j = i; j < personnesMelangees.length; j++) {
+                            dernierGroupe.push(personnesMelangees[j]);
+                        }
+                        groupes.push(dernierGroupe);
+                    }
+                }
+                
+                return groupes;
+            }
+
+            // Fonction pour sélectionner des tâches aléatoires
+            function selectionnerTaches() {
+                const tachesProjetSelectionnees = shuffleArray([...tachesProjet]).slice(0, 4);
+                const tachesBilanSelectionnees = shuffleArray([...tachesBilan]).slice(0, 4);
+                
+                return {
+                    projet: tachesProjetSelectionnees,
+                    bilan: tachesBilanSelectionnees
+                };
+            }
+
+            // Fonction pour désigner un porte-parole aléatoire dans un groupe
+            function designerPorteParole(groupe) {
+                const index = Math.floor(Math.random() * groupe.length);
+                return index;
+            }
+
+            // Fonction pour afficher les groupes
+            function afficherGroupes(groupes) {
+                const container = document.getElementById('groupsContainer');
+                const welcomeMessage = document.getElementById('welcomeMessage');
+                
+                // Masquer le message de bienvenue et afficher les groupes
+                welcomeMessage.style.display = 'none';
+                container.style.display = 'flex';
+                container.innerHTML = '';
+                
+                groupes.forEach((groupe, index) => {
+                    const taches = selectionnerTaches();
+                    const porteParoleIndex = designerPorteParole(groupe);
+                    
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 fade-in';
+                    
+                    const card = document.createElement('div');
+                    card.className = 'card-group';
+                    
+                    const header = document.createElement('div');
+                    header.className = 'group-header';
+                    header.innerHTML = `<i class="fas fa-users me-2"></i>Groupe ${index + 1}`;
+                    
+                    const memberList = document.createElement('div');
+                    memberList.className = 'member-list';
+                    
+                    groupe.forEach((personne, i) => {
+                        const isSpokesperson = i === porteParoleIndex;
+                        
+                        const personDiv = document.createElement('div');
+                        personDiv.className = `person-card ${isSpokesperson ? 'spokesperson' : ''}`;
+                        personDiv.innerHTML = `
+                            <div class="person-icon ${isSpokesperson ? 'spokesperson-icon' : ''}">
+                                <i class="fas ${isSpokesperson ? 'fa-bullhorn' : 'fa-user'}"></i>
+                            </div>
+                            <div>
+                                <strong>${personne.prenom} ${personne.nom}</strong>
+                                ${isSpokesperson ? '<span class="spokesperson-badge"><i class="fas fa-bullhorn me-1"></i> Porte-parole</span>' : ''}
+                                <div class="small text-muted">CEF: ${personne.cef}</div>
+                            </div>
+                        `;
+                        memberList.appendChild(personDiv);
+                    });
+                    
+                    const tasksDiv = document.createElement('div');
+                    tasksDiv.className = 'tasks-list';
+                    
+                    const projetTitle = document.createElement('h6');
+                    projetTitle.className = 'task-title';
+                    projetTitle.innerHTML = '<i class="fas fa-project-diagram me-2"></i>Tâches Projet Professionnel:';
+                    tasksDiv.appendChild(projetTitle);
+                    
+                    taches.projet.forEach(tache => {
+                        const taskItem = document.createElement('div');
+                        taskItem.className = 'task-item';
+                        taskItem.innerHTML = `<span class="task-icon"><i class="fas fa-check-circle"></i></span> ${tache}`;
+                        tasksDiv.appendChild(taskItem);
+                    });
+                    
+                    const bilanTitle = document.createElement('h6');
+                    bilanTitle.className = 'task-title mt-4';
+                    bilanTitle.innerHTML = '<i class="fas fa-chart-line me-2"></i>Bilan Personnel:';
+                    tasksDiv.appendChild(bilanTitle);
+                    
+                    taches.bilan.forEach(tache => {
+                        const taskItem = document.createElement('div');
+                        taskItem.className = 'task-item';
+                        taskItem.innerHTML = `<span class="task-icon"><i class="fas fa-check-circle"></i></span> ${tache}`;
+                        tasksDiv.appendChild(taskItem);
+                    });
+                    
+                    card.appendChild(header);
+                    card.appendChild(memberList);
+                    card.appendChild(tasksDiv);
+                    
+                    col.appendChild(card);
+                    container.appendChild(col);
+                });
+            }
+
+            // Gestionnaire d'événement pour le bouton
+            document.getElementById('generateBtn').addEventListener('click', function() {
+                const groupes = genererGroupes();
+                afficherGroupes(groupes);
+            });
+        });
+    </script>
+</body>
+</html>
